@@ -6,7 +6,7 @@
 	<br><em>Jingsong Liu\*, Han Li\*, Chen Yang, Michael Deutges, Ario Sadafi, Xin You, Katharina Breininger, Nassir Navab, Peter J. Schüffler</em></br>
 
 
-<img src="docs/HASD.png" width="300px" align="right" />
+<img src="docs/HASD_bridge.png" width="300px" align="right" />
 
 **Abstract:** Domain shift is a critical problem for artificial intelligence (AI) in pathology as it is heavily influenced by center-specific conditions. Current pathology domain adaptation methods focus on image
 patches rather than whole-slide images (WSI), thus failing to capture
