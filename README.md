@@ -1,12 +1,14 @@
 # HASD
 
-**[HASD: Hierarchical Adaption for Pathology Slide-Level Domain-Shift](https://doi.org/10.1007/978-3-032-04978-0_32)**
-Jingsong Liu, Han Li, Chen Yang, Michael Deutges, Ario Sadafi, Xin You,
-Katharina Breininger, Nassir Navab and Peter J. Schüffler. MICCAI 2025.
+**Shifting the focus of domain adaptation from individual patches to whole slides.**
 
-HASD adapts a slide classifier or survival model to a new pathology center.
-It learns a transformation from source and unlabeled target features,
-then applies it to target patches before ABMIL pooling.
+HASD introduces a hierarchical framework for slide-level domain adaptation
+in computational pathology, preserving tissue structure and diagnostically
+relevant attention patterns across centers.
+
+**MICCAI 2025** · [Paper](https://doi.org/10.1007/978-3-032-04978-0_32)
+
+---
 
 ## Quick start
 
@@ -186,6 +188,13 @@ export UNI=/path/to/pytorch_model.bin
 python extract.py --data "$DATA" --task her2 --domain yale --weights "$UNI"
 python extract.py --data "$DATA" --task her2 --domain tcga_brca --weights "$UNI"
 ```
+
+## Citation
+
+Jingsong Liu, Han Li, Chen Yang, Michael Deutges, Ario Sadafi, Xin You,
+Katharina Breininger, Nassir Navab and Peter J. Schüffler.
+[HASD: Hierarchical Adaption for Pathology Slide-Level Domain-Shift](https://doi.org/10.1007/978-3-032-04978-0_32).
+MICCAI 2025.
 
 ## License and acknowledgments
 
