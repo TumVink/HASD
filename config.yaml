@@ -1,0 +1,48 @@
+seed: 42
+
+# HER2 classification
+her2:
+  source_seed: 46
+  adapter_seeds: [42, 43, 44, 45, 46]
+  folds: {tcga_brca: [4], yale: [3]}
+  domains:
+    yale: {epochs: 200, lr: 0.00005, weight_decay: 0.0001, dropout: 0.0, accumulate: 1}
+    tcga_brca: {epochs: 200, lr: 0.0001, weight_decay: 0.0001, dropout: 0.75, accumulate: 1}
+    tum: {epochs: 200, lr: 0.0001, weight_decay: 0.0001, dropout: 0.75, accumulate: 1}
+  k: 10
+  adaptation:
+    steps: 100
+    lr: 0.002
+    schedule: cosine
+    hidden: 128
+    init: identity
+    metric: cosine
+    epsilon: 0.001
+    tau: null
+    iterations: 20000
+    tolerance: 0.001
+    sgir: 1.0e-5
+    pacr: 10
+
+# UCEC survival prediction
+ucec:
+  source_seed: 46
+  adapter_seeds: [42, 43, 44, 45, 46]
+  folds: {tcga_ucec: [0], cptac_ucec: [2]}
+  domains:
+    tcga_ucec: {epochs: 5, cosine_period: 50, lr: 0.00035, weight_decay: 0.00001, dropout: 0.25, accumulate: 32}
+    cptac_ucec: {epochs: 5, cosine_period: 50, lr: 0.0001, weight_decay: 0.00001, dropout: 0.25, accumulate: 32}
+  k: 10
+  adaptation:
+    steps: 100
+    lr: 0.005
+    schedule: cosine
+    hidden: 128
+    init: identity
+    metric: mse
+    epsilon: 0.001
+    tau: 3
+    iterations: 20000
+    tolerance: 0.001
+    sgir: 5.0e-7
+    pacr: 750

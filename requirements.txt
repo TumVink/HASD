@@ -1,0 +1,14 @@
+torch>=2.1
+numpy
+pandas
+scikit-learn>=1.2
+h5py
+PyYAML
+threadpoolctl
+
+# Optional for WSI feature extraction
+torchvision
+timm>=0.9
+Pillow
+openslide-python
+openslide-bin
